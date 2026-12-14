@@ -1,0 +1,13 @@
+target/
+build/
+.gradle/
+.git/
+.idea/
+.vscode/
+htmlReport/
+db/
+postman/
+*.iml
+.env
+Dockerfile
+docker-compose.yml
