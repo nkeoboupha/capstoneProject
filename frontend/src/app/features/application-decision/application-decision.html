@@ -1,0 +1,22 @@
+<h2>Decide Pending Application:</h2>
+<form [formRoot]="applicationDecisionForm">
+    <label>Account Number: <input type="number" [formField]="applicationDecisionForm.accountId" /></label><br>
+    @if(applicationDecisionForm.accountId().touched()){
+        @for(error of applicationDecisionForm.accountId().errors(); track error.kind){
+            <p class="error">{{error.message}}</p>
+        }
+    }
+    <label><input type="radio" value="APPROVED" [formField]="applicationDecisionForm.action" />APPROVE</label>
+    <label><input type="radio" value="DENIED" [formField]="applicationDecisionForm.action" />DENY</label><br>
+    @if(applicationDecisionForm.action().touched()){
+        @for(error of applicationDecisionForm.action().errors(); track error.kind){
+            <p class="error">{{error.message}}</p>
+        }
+    }
+    <button type="submit">Submit</button>
+    @if(errorMessage()){
+        <p class="error">{{this.errorMessage()}}</p>
+    }@else if(accountResponse() !== null){
+        <p>Account {{accountResponse()?.accountId}} successfully {{accountResponse()?.status | titlecase}}!</p>
+    }
+</form>
