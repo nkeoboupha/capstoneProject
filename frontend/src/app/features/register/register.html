@@ -1,0 +1,33 @@
+<h2>Register:</h2>
+<form [formRoot]="registerForm">
+    <label>Username: <input [formField]="registerForm.username" /></label><br>
+    @if(registerForm.username().touched()){
+        @for(error of registerForm.username().errors(); track error.kind){
+            <p class="error">{{error.message}}</p>
+        }
+    }
+    <label>Password: <input type="password" [formField]="registerForm.password" /></label><br>
+    @if(registerForm.password().touched()){
+        @for(error of registerForm.password().errors(); track error.kind){
+            <p class="error">{{error.message}}</p>
+        }
+    }
+    <label>First Name: <input [formField]="registerForm.fname" /></label><br>
+    @if(registerForm.fname().touched()){
+        @for(error of registerForm.fname().errors(); track error.kind){
+            <p class="error">{{error.message}}</p>
+        }
+    }
+    <label>Last Name: <input [formField]="registerForm.lname" /></label><br>
+    @if(registerForm.lname().touched()){
+        @for(error of registerForm.lname().errors(); track error.kind){
+            <p class="error">{{error.message}}</p>
+        }
+    }
+    <button type="submit">Register</button>
+</form>
+@if(userResponse() !== null){
+    <p>Registration Successful!</p>
+}@else if(errorMessage()){
+    <p class="error">{{errorMessage()}}</p>
+}

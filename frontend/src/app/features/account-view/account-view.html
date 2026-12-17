@@ -1,0 +1,33 @@
+<h1>My accounts</h1>
+
+@if (loading()) {
+  <p>Loading accounts…</p>
+} @else if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+  <button type="button" (click)="load()">Try again</button>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Account</th>
+        <th>Status</th>
+        <th>Owners</th>
+        <th class="number">Balance</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (account of accounts(); track account.accountId) {
+        <tr>
+          <td>#{{ account.accountId }}</td>
+          <td>{{ account.status }}</td>
+          <td>{{ account.owners.join(', ') }}</td>
+          <td class="number">{{ account.balance | currency }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4">You have no accounts yet. <a routerLink="/apply">Apply for one</a>.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
