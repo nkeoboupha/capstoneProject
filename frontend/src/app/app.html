@@ -1,11 +1,17 @@
-@if (session.user(); as user) {
-  <nav>
+<nav>
+  <a routerLink="/register" routerLinkActive="active">Register</a>
+  @if (auth.isLoggedIn()) {
     <a routerLink="/accounts" routerLinkActive="active">My accounts</a>
     <a routerLink="/apply" routerLinkActive="active">Apply</a>
+    <a routerLink="/transact" routerLinkActive="active">Deposit / Withdraw</a>
     <a routerLink="/transfer" routerLinkActive="active">Transfer</a>
-    <span>{{ user.username }}</span>
-  </nav>
-}
+    @if (isStaff()) {
+      <a routerLink="/applications" routerLinkActive="active">Approve / Deny</a>
+      <a routerLink="/customers" routerLinkActive="active">Customers</a>
+    }
+  }
+  <app-logout-button />
+</nav>
 <main>
   <router-outlet />
 </main>

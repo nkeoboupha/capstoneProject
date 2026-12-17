@@ -6,7 +6,10 @@ import {
   ValidationErrors, Validators,
 } from '@angular/forms';
 import { AccountService } from '../../rage-service/account.service';
-import { Account, TransactionType } from '../../rage-model/account';
+import { Account } from '../../models/bank';
+import { errorMessage } from '../../services/account-api';
+
+type TransactionType = 'deposit' | 'withdraw';
 
 @Component({
   selector: 'app-deposit-withdraw',
@@ -79,7 +82,7 @@ export class DepositWithdraw implements OnInit {
         this.submitting.set(false);
       },
       error: (err) => {
-        this.result.set({ kind: 'error', text: err.error?.message ?? 'Transaction failed.' });
+        this.result.set({ kind: 'error', text: errorMessage(err) });
         this.submitting.set(false);
       },
     });

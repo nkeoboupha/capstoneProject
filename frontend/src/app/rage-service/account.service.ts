@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Account } from '../rage-model/account';
-import { AuthService, Credentials } from './auth.service';
+import { Account, Credentials } from '../models/bank';
+import { AuthService } from './auth.service';
 
 interface DebitOrCreditRequest extends Credentials {
   amount: number;
@@ -23,7 +23,7 @@ export class AccountService {
   getMyAccounts(): Observable<Account[]> {
     const { username, password } = this.creds();
     const headers = new HttpHeaders({ Username: username, Password: password });
-    return this.http.get<Account[]>(this.base, { headers });
+    return this.http.get<Account[]>(`${this.base}/mine`, { headers });
   }
 
   deposit(accountId: number, amount: number): Observable<Account> {

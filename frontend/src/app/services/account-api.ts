@@ -2,14 +2,14 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Account } from '../models/bank';
-import { Session } from './session';
+import { AuthService } from '../rage-service/auth.service';
 
 const BASE_URL = '/api/v1/accounts';
 
 @Injectable({ providedIn: 'root' })
 export class AccountApi {
   private readonly http = inject(HttpClient);
-  private readonly session = inject(Session);
+  private readonly auth = inject(AuthService);
 
   // GETs have no body, so the credentials go in headers.
   getMine(): Observable<Account[]> {
@@ -24,21 +24,21 @@ export class AccountApi {
   // POSTs carry the credentials in the body, next to the rest of the DTO.
   apply(jointUsernames: string[]): Observable<Account> {
     return this.http.post<Account>(BASE_URL, {
-      ...this.session.requireCredentials(),
+      ...this.auth.requireCredentials(),
       jointUsernames,
     });
   }
 
   transfer(fromAccountId: number, accountIdTo: number, amount: number): Observable<Account> {
     return this.http.post<Account>(`${BASE_URL}/${fromAccountId}/transfers`, {
-      ...this.session.requireCredentials(),
+      ...this.auth.requireCredentials(),
       accountIdTo,
       amount,
     });
   }
 
   private credentialHeaders(): Record<string, string> {
-    const { username, password } = this.session.requireCredentials();
+    const { username, password } = this.auth.requireCredentials();
     return { Username: username, Password: password };
   }
 }

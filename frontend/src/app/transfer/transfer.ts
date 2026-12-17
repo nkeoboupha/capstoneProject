@@ -11,7 +11,7 @@ import {
 } from '@angular/forms';
 import { Account } from '../models/bank';
 import { AccountApi, errorMessage } from '../services/account-api';
-import { Session } from '../services/session';
+import { AuthService } from '../rage-service/auth.service';
 
 // Sits on the group, not one control, because it compares two fields.
 function differentAccounts(group: AbstractControl): ValidationErrors | null {
@@ -33,7 +33,7 @@ function maxTwoDecimals(control: AbstractControl): ValidationErrors | null {
 })
 export class Transfer implements OnInit {
   private readonly api = inject(AccountApi);
-  private readonly session = inject(Session);
+  private readonly auth = inject(AuthService);
 
   protected readonly accounts = signal<Account[]>([]);
   protected readonly loading = signal(true);
@@ -60,7 +60,7 @@ export class Transfer implements OnInit {
 
   private loadAccounts(): void {
     // Admins may transfer from any account; everyone else only from their own.
-    const isAdmin = this.session.user()?.userType === 'ADMIN';
+    const isAdmin = this.auth.user()?.userType === 'ADMIN';
     const request = isAdmin ? this.api.getAll() : this.api.getMine();
 
     request.subscribe({

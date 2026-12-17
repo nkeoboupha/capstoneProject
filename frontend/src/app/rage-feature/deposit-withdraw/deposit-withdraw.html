@@ -9,8 +9,8 @@
   <label for="account">Account</label>
   <select id="account" formControlName="accountId">
     <option [ngValue]="null" disabled>Select an account</option>
-    @for (a of accounts(); track a.id) {
-    <option [ngValue]="a.id">{{ a.name }}</option>
+    @for (a of accounts(); track a.accountId) {
+    <option [ngValue]="a.accountId">#{{ a.accountId }} ({{ a.status }})</option>
     }
   </select>
 

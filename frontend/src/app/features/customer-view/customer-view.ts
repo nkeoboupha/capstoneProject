@@ -1,7 +1,8 @@
 import { Component, inject, signal, WritableSignal, OnInit } from '@angular/core';
 import { CustomerViewService } from '../../shared/customer-view-service';
-import { AccountResponse } from '../../shared/account-response';
-import { UserResponse } from '../../shared/user-response';
+import { Account, User } from '../../models/bank';
+import { AuthService } from '../../rage-service/auth.service';
+import { errorMessage } from '../../services/account-api';
 import { TitleCasePipe, CurrencyPipe } from '@angular/common';
 
 @Component({
@@ -13,12 +14,10 @@ import { TitleCasePipe, CurrencyPipe } from '@angular/common';
 export class CustomerView {
   private customerViewService = inject(CustomerViewService);
 
-  //Placeholders until we can get a service that stores username and password
-  private username = 'admin1';
-  private password = 'password';
+  private auth = inject(AuthService);
 
-  protected accounts : WritableSignal<Array<AccountResponse>> = signal([]);
-  protected customers : WritableSignal<Array<UserResponse>> = signal([]);
+  protected accounts : WritableSignal<Array<Account>> = signal([]);
+  protected customers : WritableSignal<Array<User>> = signal([]);
 
   protected errorMessages : WritableSignal<Array<String>> = signal([]);
 
@@ -26,16 +25,17 @@ export class CustomerView {
     this.accounts.set([]);
     this.customers.set([]);
     this.errorMessages.set([]);
+    const { username, password } = this.auth.requireCredentials();
 
-    this.customerViewService.getAllCustomers(this.username, this.password).subscribe({
+    this.customerViewService.getAllCustomers(username, password).subscribe({
       next: value => this.customers.set(value),
-      error: error => this.errorMessages.update(messages => [...messages, "Error refreshing customers: " + error.error]),
+      error: error => this.errorMessages.update(messages => [...messages, "Error refreshing customers: " + errorMessage(error)]),
       complete: () => console.log("customers refreshed")
     })
 
-    this.customerViewService.getAllAccounts(this.username, this.password).subscribe({
+    this.customerViewService.getAllAccounts(username, password).subscribe({
       next: value => this.accounts.set(value),
-      error: error => this.errorMessages.update(messages => [...messages, "Error refreshing accounts: " + error.error]),
+      error: error => this.errorMessages.update(messages => [...messages, "Error refreshing accounts: " + errorMessage(error)]),
       complete: () => console.log("accounts refreshed")
     });
   }

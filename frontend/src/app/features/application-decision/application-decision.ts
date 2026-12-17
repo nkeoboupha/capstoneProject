@@ -1,7 +1,8 @@
 import { Component, signal, inject, WritableSignal } from '@angular/core';
 import { form, FormField, FormRoot, required, min } from '@angular/forms/signals';
-import { AccountResponse } from '../../shared/account-response';
-import { AccountCredentials } from '../../shared/account-credentials';
+import { Account } from '../../models/bank';
+import { AuthService } from '../../rage-service/auth.service';
+import { errorMessage } from '../../services/account-api';
 import { ApplicationDecisionService } from '../../shared/application-decision-service';
 import { LowerCasePipe } from '@angular/common';
 
@@ -19,13 +20,11 @@ interface ApplicationDecisionModel{
 export class ApplicationDecision {
   private applicationDecisionService = inject(ApplicationDecisionService);
 
-  //Placeholders until we can get a service that stores username and password
-  private username : string = "admin1";
-  private password : string = "password";
+  private auth = inject(AuthService);
 
   protected applicationDecisionModel = signal<ApplicationDecisionModel>({accountId: 0, action: 'DENIED'});
 
-  protected accountResponse : WritableSignal<AccountResponse | null> = signal(null);
+  protected accountResponse : WritableSignal<Account | null> = signal(null);
   protected errorMessage = signal('');
 
   protected applicationDecisionForm = form(this.applicationDecisionModel, (path) => {
@@ -41,12 +40,12 @@ export class ApplicationDecision {
 
         let observable = 
         this.applicationDecisionForm.action().value() == 'DENIED' ? 
-        this.applicationDecisionService.deny({username: this.username, password: this.password}, this.applicationDecisionForm.accountId().value()) :
-        this.applicationDecisionService.approve({username: this.username, password: this.password}, this.applicationDecisionForm.accountId().value());
+        this.applicationDecisionService.deny(this.auth.requireCredentials(), this.applicationDecisionForm.accountId().value()) :
+        this.applicationDecisionService.approve(this.auth.requireCredentials(), this.applicationDecisionForm.accountId().value());
 
         observable.subscribe({
           next: value => this.accountResponse.set(value),
-          error: error => this.errorMessage.set(error.error),
+          error: error => this.errorMessage.set(errorMessage(error)),
           complete: () => {
             console.log(this.accountResponse());
             this.applicationDecisionModel.set({accountId: 0, action: 'DENIED'});

@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { Session } from '../services/session';
+import { AuthService } from '../rage-service/auth.service';
 import { AccountApplication } from './account-application';
 
 describe('AccountApplication', () => {
@@ -14,10 +14,9 @@ describe('AccountApplication', () => {
     TestBed.configureTestingModule({
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
-    TestBed.inject(Session).start(
-      { username: 'customer1', password: 'password' },
-      { userId: 1, username: 'customer1', fname: 'customer', lname: 'one', userType: 'CUSTOMER' },
-    );
+    const auth = TestBed.inject(AuthService);
+    auth.credentials.set({ username: 'customer1', password: 'password' });
+    auth.user.set({ userId: 1, username: 'customer1', fname: 'customer', lname: 'one', userType: 'CUSTOMER' });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(AccountApplication);
     page = fixture.nativeElement;

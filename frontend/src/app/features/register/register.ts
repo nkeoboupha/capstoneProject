@@ -2,7 +2,8 @@ import { Component, signal, inject, WritableSignal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { RegisterRequest } from '../../shared/register-request';
 import { RegisterService } from '../../shared/register-service';
-import { UserResponse } from '../../shared/user-response';
+import { User } from '../../models/bank';
+import { errorMessage } from '../../services/account-api';
 
 @Component({
   imports: [FormField, FormRoot],
@@ -15,7 +16,7 @@ export class Register {
 
   protected registerModel = signal<RegisterRequest>({username: '', password: '', fname: '', lname: ''});
 
-  protected userResponse : WritableSignal<UserResponse | null> = signal(null);
+  protected userResponse : WritableSignal<User | null> = signal(null);
   protected errorMessage = signal('');
 
   protected registerForm = form(this.registerModel, (path) => {
@@ -33,7 +34,7 @@ export class Register {
             this.userResponse.set(value);
           },
           error: error => {
-            this.errorMessage.set(error.error);
+            this.errorMessage.set(errorMessage(error));
           },
           complete: () => {
             this.registerModel.set({username: '', password: '', fname: '', lname: ''});

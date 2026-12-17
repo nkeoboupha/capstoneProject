@@ -4,7 +4,7 @@ import { AuthService } from '../../rage-service/auth.service';
 
 @Component({
   selector: 'app-logout-button',
-  template: './logout.html'
+  templateUrl: './logout.html'
 })
 export class LogoutButton {
   protected auth = inject(AuthService);
