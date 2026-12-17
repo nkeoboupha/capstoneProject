@@ -1,8 +1,8 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Account } from '../models/bank';
-import { AuthService } from '../rage-service/auth.service';
+import { Account } from './bank';
+import { AuthService } from './auth.service';
 
 const BASE_URL = '/api/v1/accounts';
 

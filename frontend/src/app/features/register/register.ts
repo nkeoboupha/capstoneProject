@@ -2,8 +2,8 @@ import { Component, signal, inject, WritableSignal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { RegisterRequest } from '../../shared/register-request';
 import { RegisterService } from '../../shared/register-service';
-import { User } from '../../models/bank';
-import { errorMessage } from '../../services/account-api';
+import { User } from '../../shared/bank';
+import { errorMessage } from '../../shared/account-api';
 
 @Component({
   imports: [FormField, FormRoot],

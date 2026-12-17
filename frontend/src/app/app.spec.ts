@@ -3,8 +3,8 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
-import { UserType } from './models/bank';
-import { AuthService } from './rage-service/auth.service';
+import { UserType } from './shared/bank';
+import { AuthService } from './shared/auth.service';
 
 describe('App', () => {
   const links = async (role?: UserType) => {

@@ -2,8 +2,8 @@ import { CurrencyPipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Account } from '../models/bank';
-import { AccountApi, errorMessage } from '../services/account-api';
+import { Account } from '../../shared/bank';
+import { AccountApi, errorMessage } from '../../shared/account-api';
 
 @Component({
   selector: 'app-account-view',

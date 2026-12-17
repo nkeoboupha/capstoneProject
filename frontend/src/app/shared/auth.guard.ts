@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { UserType } from '../models/bank';
+import { UserType } from './bank';
 import { AuthService } from './auth.service';
 
 export const STAFF_ROLES: UserType[] = ['EMPLOYEE', 'ADMIN'];

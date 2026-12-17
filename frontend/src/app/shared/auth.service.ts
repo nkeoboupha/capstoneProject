@@ -1,7 +1,7 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { Credentials, User } from '../models/bank';
+import { Credentials, User } from './bank';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

@@ -1,8 +1,8 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Account } from '../models/bank';
-import { AccountApi, errorMessage } from '../services/account-api';
+import { Account } from '../../shared/bank';
+import { AccountApi, errorMessage } from '../../shared/account-api';
 
 @Component({
   selector: 'app-account-application',

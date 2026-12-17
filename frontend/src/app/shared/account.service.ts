@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Account, Credentials } from '../models/bank';
+import { Account, Credentials } from './bank';
 import { AuthService } from './auth.service';
 
 interface DebitOrCreditRequest extends Credentials {

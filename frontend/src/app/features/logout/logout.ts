@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from '../../rage-service/auth.service';
+import { AuthService } from '../../shared/auth.service';
 
 @Component({
   selector: 'app-logout-button',

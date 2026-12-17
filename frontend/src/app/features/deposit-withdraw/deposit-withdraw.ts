@@ -5,9 +5,9 @@ import {
   AbstractControl, NonNullableFormBuilder, ReactiveFormsModule,
   ValidationErrors, Validators,
 } from '@angular/forms';
-import { AccountService } from '../../rage-service/account.service';
-import { Account } from '../../models/bank';
-import { errorMessage } from '../../services/account-api';
+import { AccountService } from '../../shared/account.service';
+import { Account } from '../../shared/bank';
+import { errorMessage } from '../../shared/account-api';
 
 type TransactionType = 'deposit' | 'withdraw';
 

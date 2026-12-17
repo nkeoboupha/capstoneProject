@@ -1,8 +1,8 @@
 import { Component, inject, signal, WritableSignal, OnInit } from '@angular/core';
 import { CustomerViewService } from '../../shared/customer-view-service';
-import { Account, User } from '../../models/bank';
-import { AuthService } from '../../rage-service/auth.service';
-import { errorMessage } from '../../services/account-api';
+import { Account, User } from '../../shared/bank';
+import { AuthService } from '../../shared/auth.service';
+import { errorMessage } from '../../shared/account-api';
 import { TitleCasePipe, CurrencyPipe } from '@angular/common';
 
 @Component({

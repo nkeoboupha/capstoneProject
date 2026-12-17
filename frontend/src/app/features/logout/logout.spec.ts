@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { AuthService } from '../../rage-service/auth.service';
+import { AuthService } from '../../shared/auth.service';
 import { LogoutButton } from './logout';
 
 describe('LogoutButton', () => {

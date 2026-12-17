@@ -1,7 +1,7 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { RegisterRequest } from './register-request';
-import { User } from '../models/bank';
+import { User } from './bank';
 
 @Service()
 export class RegisterService {

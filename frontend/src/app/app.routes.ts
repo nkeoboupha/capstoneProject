@@ -1,12 +1,12 @@
 import { Routes } from '@angular/router';
-import { AccountApplication } from './account-application/account-application';
-import { AccountView } from './account-view/account-view';
+import { AccountApplication } from './features/account-application/account-application';
+import { AccountView } from './features/account-view/account-view';
 import { ApplicationDecision } from './features/application-decision/application-decision';
 import { CustomerView } from './features/customer-view/customer-view';
 import { Register } from './features/register/register';
-import { DepositWithdraw } from './rage-feature/deposit-withdraw/deposit-withdraw';
-import { authGuard, STAFF_ROLES } from './rage-service/auth.guard';
-import { Transfer } from './transfer/transfer';
+import { DepositWithdraw } from './features/deposit-withdraw/deposit-withdraw';
+import { authGuard, STAFF_ROLES } from './shared/auth.guard';
+import { Transfer } from './features/transfer/transfer';
 
 export const routes: Routes = [
   { path: 'register', component: Register },

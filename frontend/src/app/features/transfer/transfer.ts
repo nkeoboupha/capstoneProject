@@ -9,9 +9,9 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { Account } from '../models/bank';
-import { AccountApi, errorMessage } from '../services/account-api';
-import { AuthService } from '../rage-service/auth.service';
+import { Account } from '../../shared/bank';
+import { AccountApi, errorMessage } from '../../shared/account-api';
+import { AuthService } from '../../shared/auth.service';
 
 // Sits on the group, not one control, because it compares two fields.
 function differentAccounts(group: AbstractControl): ValidationErrors | null {

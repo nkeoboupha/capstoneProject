@@ -1,6 +1,6 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Account, Credentials } from '../models/bank';
+import { Account, Credentials } from './bank';
 
 @Service()
 export class ApplicationDecisionService {

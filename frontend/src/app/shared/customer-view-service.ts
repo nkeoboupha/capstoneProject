@@ -1,6 +1,6 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Account, User } from '../models/bank';
+import { Account, User } from './bank';
 
 @Service()
 export class CustomerViewService {

@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { AuthService } from '../../rage-service/auth.service';
+import { AuthService } from '../../shared/auth.service';
 import { DepositWithdraw } from './deposit-withdraw';
 
 describe('DepositWithdraw', () => {

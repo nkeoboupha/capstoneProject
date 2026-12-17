@@ -1,8 +1,8 @@
 import { Component, signal, inject, WritableSignal } from '@angular/core';
 import { form, FormField, FormRoot, required, min } from '@angular/forms/signals';
-import { Account } from '../../models/bank';
-import { AuthService } from '../../rage-service/auth.service';
-import { errorMessage } from '../../services/account-api';
+import { Account } from '../../shared/bank';
+import { AuthService } from '../../shared/auth.service';
+import { errorMessage } from '../../shared/account-api';
 import { ApplicationDecisionService } from '../../shared/application-decision-service';
 import { LowerCasePipe } from '@angular/common';
 
