@@ -36,6 +36,8 @@ export class Register {
             this.errorMessage.set(error.error);
           },
           complete: () => {
+            this.registerModel.set({username: '', password: '', fname: '', lname: ''});
+            this.registerForm().reset();
             //Placeholder until able to navigate to login page
             console.log(this.userResponse());
           },

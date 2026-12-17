@@ -14,7 +14,7 @@
         <tr>
             <td>{{account.accountId}}</td>
             <td>{{account.status}}</td>
-            <td>{{account.balance}}</td>
+            <td>{{account.balance | currency }}</td>
             <td>
                 @for(owner of account.owners; track $index){
                     {{owner}}<br>
@@ -28,7 +28,6 @@
     <tr>
         <th>User ID</th>
         <th>Username</th>
-        <th>Password</th>
         <th>First Name</th>
         <th>Last Name</th>
         <th>User Type</th>
@@ -37,7 +36,6 @@
         <tr>
             <td>{{customer.userId}}</td>
             <td>{{customer.username}}</td>
-            <td>{{customer.password}}</td>
             <td>{{customer.fname}}</td>
             <td>{{customer.lname}}</td>
             <td>{{customer.userType | titlecase}}</td>

@@ -2,10 +2,10 @@ import { Component, inject, signal, WritableSignal, OnInit } from '@angular/core
 import { CustomerViewService } from '../../shared/customer-view-service';
 import { AccountResponse } from '../../shared/account-response';
 import { UserResponse } from '../../shared/user-response';
-import { TitleCasePipe } from '@angular/common';
+import { TitleCasePipe, CurrencyPipe } from '@angular/common';
 
 @Component({
-  imports: [TitleCasePipe],
+  imports: [TitleCasePipe , CurrencyPipe],
   selector: 'app-customer-view',
   styleUrl: './customer-view.css',
   templateUrl: './customer-view.html',

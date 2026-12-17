@@ -3,7 +3,7 @@ import { form, FormField, FormRoot, required, min } from '@angular/forms/signals
 import { AccountResponse } from '../../shared/account-response';
 import { AccountCredentials } from '../../shared/account-credentials';
 import { ApplicationDecisionService } from '../../shared/application-decision-service';
-import { TitleCasePipe } from '@angular/common';
+import { LowerCasePipe } from '@angular/common';
 
 interface ApplicationDecisionModel{
   accountId: number;
@@ -11,7 +11,7 @@ interface ApplicationDecisionModel{
 }
 
 @Component({
-  imports: [FormField, FormRoot, TitleCasePipe],
+  imports: [FormField, FormRoot, LowerCasePipe],
   selector: 'app-application-decision',
   styleUrl: './application-decision.css',
   templateUrl: './application-decision.html',
@@ -23,7 +23,7 @@ export class ApplicationDecision {
   private username : string = "admin1";
   private password : string = "password";
 
-  protected applicationDecisionModel = signal<ApplicationDecisionModel>({accountId: -1, action: 'DENIED'});
+  protected applicationDecisionModel = signal<ApplicationDecisionModel>({accountId: 0, action: 'DENIED'});
 
   protected accountResponse : WritableSignal<AccountResponse | null> = signal(null);
   protected errorMessage = signal('');
@@ -47,7 +47,11 @@ export class ApplicationDecision {
         observable.subscribe({
           next: value => this.accountResponse.set(value),
           error: error => this.errorMessage.set(error.error),
-          complete: () => console.log(this.accountResponse())
+          complete: () => {
+            console.log(this.accountResponse());
+            this.applicationDecisionModel.set({accountId: 0, action: 'DENIED'});
+            this.applicationDecisionForm().reset();
+          }
         }
         );
       }

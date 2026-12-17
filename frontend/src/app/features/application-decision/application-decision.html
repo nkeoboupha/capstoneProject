@@ -17,6 +17,6 @@
     @if(errorMessage()){
         <p class="error">{{this.errorMessage()}}</p>
     }@else if(accountResponse() !== null){
-        <p>Account {{accountResponse()?.accountId}} successfully {{accountResponse()?.status | titlecase}}!</p>
+        <p>Account {{accountResponse()?.accountId}} successfully {{accountResponse()?.status | lowercase}}!</p>
     }
 </form>
