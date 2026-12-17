@@ -29,6 +29,14 @@ public class AccountController {
         AccountCredentials ac = new AccountCredentials(username, password);
         return ResponseEntity.status(HttpStatus.OK).body(accountService.getAllAccounts(ac));
     }
+    @GetMapping("/mine")
+    public ResponseEntity<List<AccountResponse>> getMyAccounts(
+            @RequestHeader("Username") String username,
+            @RequestHeader("Password") String password
+    ){
+        AccountCredentials ac = new AccountCredentials(username, password);
+        return ResponseEntity.status(HttpStatus.OK).body(accountService.getMyAccounts(ac));
+    }
     @PostMapping
     public ResponseEntity<AccountResponse> createAccount(@Valid @RequestBody ApplicationRequest ar){
         return ResponseEntity.status(HttpStatus.CREATED).body(accountService.applyForAccount(ar));

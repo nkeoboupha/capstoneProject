@@ -1,0 +1,33 @@
+<h1>Apply for an account</h1>
+<p>New accounts stay pending until an employee approves them.</p>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <fieldset formArrayName="jointUsernames">
+    <legend>Joint owners (optional)</legend>
+    @for (owner of jointUsernames.controls; track owner; let i = $index) {
+      <div class="row">
+        <label [for]="'owner-' + i">Username {{ i + 1 }}</label>
+        <input [id]="'owner-' + i" [formControlName]="i" autocomplete="off" />
+        <button type="button" class="secondary" (click)="removeOwner(i)">Remove</button>
+      </div>
+      @if (owner.touched && owner.invalid) {
+        <p class="error">Enter a username or remove this owner.</p>
+      }
+    }
+    <button type="button" class="secondary" (click)="addOwner()">Add joint owner</button>
+  </fieldset>
+
+  <button type="submit" [disabled]="submitting()">
+    {{ submitting() ? 'Submitting…' : 'Submit application' }}
+  </button>
+</form>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+@if (created(); as account) {
+  <p class="success" role="status">
+    Account #{{ account.accountId }} was created and is {{ account.status }}. Owners:
+    {{ account.owners.join(', ') }}.
+  </p>
+}

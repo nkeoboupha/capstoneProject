@@ -521,4 +521,40 @@ public class AccountServiceTest {
         assertEquals(1, response.getAccountId());
         assertEquals(1, response.getOwners().size());
     }
+
+    @Test
+    @DisplayName("getMyAccounts should return only the user's own accounts, ordered by id")
+    void getMyAccounts_Success(){
+        //Arrange
+        User customer = new User(1, "customer1", "password", "customer", "one", UserTypeEnum.CUSTOMER);
+        Account second = new Account(2, AccountStatusEnum.PENDING);
+        Account first = new Account(1, AccountStatusEnum.APPROVED);
+        customer.registerAccount(second);
+        customer.registerAccount(first);
+        when(userService.authenticate(any(AccountCredentials.class))).thenReturn(customer);
+        //Act
+        List<AccountResponse> accounts = accountService.getMyAccounts(new AccountCredentials("customer1", "password"));
+        //Assert
+        assertEquals(List.of(1, 2), accounts.stream().map(AccountResponse::getAccountId).toList());
+        verify(accountRepository, never()).findAll();
+    }
+
+    @Test
+    @DisplayName("getMyAccounts should return an empty list if the user has no accounts")
+    void getMyAccounts_NoAccounts(){
+        User customer = new User(1, "customer1", "password", "customer", "one", UserTypeEnum.CUSTOMER);
+        when(userService.authenticate(any(AccountCredentials.class))).thenReturn(customer);
+
+        assertTrue(accountService.getMyAccounts(new AccountCredentials("customer1", "password")).isEmpty());
+    }
+
+    @Test
+    @DisplayName("getMyAccounts should throw if credentials are invalid")
+    void getMyAccounts_BadCredentials(){
+        when(userService.authenticate(any(AccountCredentials.class)))
+            .thenThrow(new IllegalArgumentException("Invalid username or password"));
+
+        assertThrows(IllegalArgumentException.class,
+            () -> accountService.getMyAccounts(new AccountCredentials("customer1", "wrong")));
+    }
 }
