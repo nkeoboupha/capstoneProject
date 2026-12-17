@@ -1,0 +1,4 @@
+@if (auth.isLoggedIn()) {
+<span>{{ auth.user()?.fname }}</span>
+<button type="button" (click)="logout()">Log out</button>
+}
