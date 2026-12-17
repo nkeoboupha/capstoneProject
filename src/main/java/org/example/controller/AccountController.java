@@ -13,6 +13,7 @@ import org.example.controller.dto.ApplicationRequest;
 import org.example.controller.dto.AlterAccountRequest;
 import java.util.List;
 
+@CrossOrigin
 @RestController
 @RequestMapping("/api/v1/accounts")
 public class AccountController {
