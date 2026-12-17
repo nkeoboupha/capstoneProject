@@ -1,0 +1,52 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Account } from '../models/bank';
+import { Session } from './session';
+
+const BASE_URL = '/api/v1/accounts';
+
+@Injectable({ providedIn: 'root' })
+export class AccountApi {
+  private readonly http = inject(HttpClient);
+  private readonly session = inject(Session);
+
+  // GETs have no body, so the credentials go in headers.
+  getMine(): Observable<Account[]> {
+    return this.http.get<Account[]>(`${BASE_URL}/mine`, { headers: this.credentialHeaders() });
+  }
+
+  // Employees and admins only.
+  getAll(): Observable<Account[]> {
+    return this.http.get<Account[]>(BASE_URL, { headers: this.credentialHeaders() });
+  }
+
+  // POSTs carry the credentials in the body, next to the rest of the DTO.
+  apply(jointUsernames: string[]): Observable<Account> {
+    return this.http.post<Account>(BASE_URL, {
+      ...this.session.requireCredentials(),
+      jointUsernames,
+    });
+  }
+
+  transfer(fromAccountId: number, accountIdTo: number, amount: number): Observable<Account> {
+    return this.http.post<Account>(`${BASE_URL}/${fromAccountId}/transfers`, {
+      ...this.session.requireCredentials(),
+      accountIdTo,
+      amount,
+    });
+  }
+
+  private credentialHeaders(): Record<string, string> {
+    const { username, password } = this.session.requireCredentials();
+    return { Username: username, Password: password };
+  }
+}
+
+// The backend sends business-rule failures as 422 with a plain-text message.
+export function errorMessage(error: HttpErrorResponse): string {
+  if (error.status === 422 && typeof error.error === 'string') {
+    return error.error;
+  }
+  return 'Something went wrong. Please try again.';
+}

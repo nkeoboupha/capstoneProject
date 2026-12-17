@@ -1,6 +1,7 @@
 package org.example.service;
 
 import java.math.BigDecimal;
+import java.util.Comparator;
 import java.util.List;
 
 import org.example.controller.dto.AccountCredentials;
@@ -58,6 +59,17 @@ public class AccountService {
             throw new IllegalArgumentException("Not allowed for this role " + user.getUserType());
         }
         return accountRepository.findAll().stream()
+            .map(this::toResponse)
+            .toList();
+    }
+
+    // Lists only the accounts the logged-in user owns (including joint accounts). Any role.
+    // @Transactional keeps the session open so the lazy accounts collection can load.
+    @Transactional(readOnly = true)
+    public List<AccountResponse> getMyAccounts(AccountCredentials credentials) {
+        User user = userService.authenticate(credentials);
+        return user.getAccounts().stream()
+            .sorted(Comparator.comparing(Account::getAccountId))
             .map(this::toResponse)
             .toList();
     }

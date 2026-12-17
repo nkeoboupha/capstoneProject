@@ -1,0 +1,48 @@
+<h1>Transfer funds</h1>
+
+@if (loading()) {
+  <p>Loading accounts…</p>
+} @else if (accounts().length === 0 && !error()) {
+  <p>There is no approved account to transfer from yet.</p>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label for="from">From account</label>
+    <select id="from" formControlName="fromAccountId">
+      <option [ngValue]="null" disabled>Choose an account</option>
+      @for (account of accounts(); track account.accountId) {
+        <option [ngValue]="account.accountId">
+          #{{ account.accountId }} ({{ account.balance | currency }})
+        </option>
+      }
+    </select>
+    @if (form.controls.fromAccountId.touched && form.controls.fromAccountId.invalid) {
+      <p class="error">Choose an account to send from.</p>
+    }
+
+    <label for="to">To account number</label>
+    <input id="to" type="number" min="1" step="1" formControlName="accountIdTo" />
+    @if (form.controls.accountIdTo.touched && form.controls.accountIdTo.invalid) {
+      <p class="error">Enter the destination account number.</p>
+    }
+    @if (form.hasError('sameAccount')) {
+      <p class="error">Choose two different accounts.</p>
+    }
+
+    <label for="amount">Amount</label>
+    <input id="amount" type="number" min="0.01" step="0.01" formControlName="amount" />
+    @if (form.controls.amount.touched && form.controls.amount.invalid) {
+      <p class="error">Enter an amount above zero with at most 2 decimal places.</p>
+    }
+
+    <button type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Sending…' : 'Transfer' }}
+    </button>
+  </form>
+}
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+@if (success()) {
+  <p class="success" role="status">{{ success() }}</p>
+}
