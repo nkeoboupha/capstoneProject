@@ -37,6 +37,13 @@ export class AccountApi {
     });
   }
 
+  // Admins only - doesn't actually delete it, just cancels the account on the backend
+  cancel(accountId: number): Observable<Account> {
+    return this.http.delete<Account>(`${BASE_URL}/${accountId}`, {
+      body: this.auth.requireCredentials(),
+    });
+  }
+
   private credentialHeaders(): Record<string, string> {
     const { username, password } = this.auth.requireCredentials();
     return { Username: username, Password: password };
