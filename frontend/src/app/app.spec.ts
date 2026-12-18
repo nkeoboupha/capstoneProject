@@ -21,15 +21,19 @@ describe('App', () => {
   };
   const customerLinks = ['/register', '/accounts', '/apply', '/transact', '/transfer'];
 
-  it('offers only Register until someone logs in', async () => {
-    expect(await links()).toEqual(['/register']);
+  it('offers only Log in and Register until someone logs in', async () => {
+    expect(await links()).toEqual(['/login', '/register']);
   });
 
   it('hides the staff pages from customers', async () => {
     expect(await links('CUSTOMER')).toEqual(customerLinks);
   });
 
-  it.each<UserType>(['EMPLOYEE', 'ADMIN'])('shows the staff pages to %s', async (role) => {
-    expect(await links(role)).toEqual([...customerLinks, '/applications', '/customers']);
+  it('shows the staff pages to EMPLOYEE', async () => {
+    expect(await links('EMPLOYEE')).toEqual([...customerLinks, '/applications', '/customers']);
+  });
+
+  it('shows the staff pages and Cancel account to ADMIN', async () => {
+    expect(await links('ADMIN')).toEqual([...customerLinks, '/applications', '/customers', '/cancel']);
   });
 });
