@@ -92,7 +92,7 @@ pipeline {
             steps {
                 dir('frontend') {
                     withAWS(credentials: 'aws-credentials', region: AWS_DEFAULT_REGION) {
-                        sh "aws s3 sync dist/ s3://${S3_BUCKET} --delete"
+                        sh "aws s3 sync dist/frontend/browser s3://${S3_BUCKET} --delete"
                     }
                 }
             }
