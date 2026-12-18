@@ -15,4 +15,5 @@ export class App {
     const user = this.auth.user();
     return user !== null && STAFF_ROLES.includes(user.userType);
   });
+  protected readonly isAdmin = computed(() => this.auth.user()?.userType === 'ADMIN');
 }

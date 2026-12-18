@@ -1,0 +1,52 @@
+<h1>Cancel an account</h1>
+<p>Only approved or pending accounts with a zero balance can be cancelled.</p>
+
+@if (success()) {
+  <p class="success" role="status">{{ success() }}</p>
+}
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+
+@if (loading()) {
+  <p>Loading accounts…</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Account</th>
+        <th>Status</th>
+        <th>Owners</th>
+        <th class="number">Balance</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (account of accounts(); track account.accountId) {
+        <tr>
+          <td>#{{ account.accountId }}</td>
+          <td>{{ account.status }}</td>
+          <td>{{ account.owners.join(', ') }}</td>
+          <td class="number">{{ account.balance | currency }}</td>
+          <td>
+            @if (confirmingId() === account.accountId) {
+              <span>Cancel #{{ account.accountId }}?</span>
+              <button type="button" class="danger" [disabled]="cancellingId() !== null" (click)="confirm(account)">
+                {{ cancellingId() === account.accountId ? 'Cancelling…' : 'Yes, cancel' }}
+              </button>
+              <button type="button" [disabled]="cancellingId() !== null" (click)="keep()">Keep</button>
+            } @else if (canCancel(account)) {
+              <button type="button" (click)="ask(account)">Cancel</button>
+            } @else {
+              <small>Balance must be $0.00</small>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5">There are no open accounts to cancel.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
