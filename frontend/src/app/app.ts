@@ -8,6 +8,7 @@ import { AuthService } from './shared/auth.service';
   imports: [RouterOutlet, RouterLink, RouterLinkActive, LogoutButton],
   selector: 'app-root',
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
 export class App {
   protected readonly auth = inject(AuthService);
