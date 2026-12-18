@@ -1,6 +1,7 @@
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { API } from './api-url';
 import { Credentials, User } from './bank';
 
 @Injectable({ providedIn: 'root' })
@@ -14,7 +15,7 @@ export class AuthService {
 
   login(username: string, password: string): Observable<User> {
     return this.http
-      .post<User>('/api/v1/users/login', { username, password })
+      .post<User>(`${API}/users/login`, { username, password })
       .pipe(
         tap((user) => {
           this.credentials.set({ username, password });

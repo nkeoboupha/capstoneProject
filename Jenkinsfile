@@ -11,8 +11,8 @@ pipeline {
         APP_SERVER_USER = 'ec2-user'
         SSH_CREDENTIAL_ID = 'app-server-ssh-key' // ID of the credential in Jenkins
 
-        // Frontend -> backend URL, baked into the React build by Vite
-        VITE_API_URL = "http://${APP_SERVER_IP}:8080/api/v1"
+        // Frontend -> backend URL, baked into the Angular build
+        API_URL = "http://${APP_SERVER_IP}:8080/api/v1"
     }
 
     tools {
@@ -35,9 +35,8 @@ pipeline {
             steps {
                 dir('frontend') {
                     sh 'npm install'
-                    // VITE_API_URL is already set in the environment block above,
-                    // so Vite picks it up and bakes it into dist/
-                    sh 'npm run build'
+                    // Passes API_URL from the environment block into the bundle
+                    sh '''npm run build -- --define API_URL="'$API_URL'"'''
                 }
             }
         }
@@ -72,6 +71,7 @@ pipeline {
                         // Build and run the backend container
                         sh """
                             ssh -o StrictHostKeyChecking=no ${APP_SERVER_USER}@${APP_SERVER_IP} '
+                                set -e
                                 docker build -t spring-backend .
                                 docker stop spring-backend || true
                                 docker rm spring-backend || true

@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API } from './api-url';
 import { Account, Credentials } from './bank';
 import { AuthService } from './auth.service';
 
@@ -12,7 +13,7 @@ interface DebitOrCreditRequest extends Credentials {
 export class AccountService {
   private http = inject(HttpClient);
   private auth = inject(AuthService);
-  private base = '/api/v1/accounts';
+  private base = `${API}/accounts`;
 
   private creds(): Credentials {
     const c = this.auth.credentials();

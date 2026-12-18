@@ -1,10 +1,11 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { API } from './api-url';
 import { Account } from './bank';
 import { AuthService } from './auth.service';
 
-const BASE_URL = '/api/v1/accounts';
+const BASE_URL = `${API}/accounts`;
 
 @Injectable({ providedIn: 'root' })
 export class AccountApi {

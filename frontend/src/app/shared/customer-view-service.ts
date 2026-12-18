@@ -1,11 +1,12 @@
 import { Service, inject } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { API } from './api-url';
 import { Account, User } from './bank';
 
 @Service()
 export class CustomerViewService {
     private http = inject(HttpClient);
-    private url = '/api/v1';
+    private url = API;
 
 
     getAllCustomers(username: string, password: string){
