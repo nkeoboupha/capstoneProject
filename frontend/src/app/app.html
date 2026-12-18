@@ -1,21 +1,26 @@
 <nav>
+  <ul>
   @if (!auth.isLoggedIn()) {
-    <a routerLink="/login" routerLinkActive="active">Log in</a>
+    <li><a routerLink="/login" routerLinkActive="active">Log in</a></li>
+    <li><a routerLink="/register" routerLinkActive="active">Register</a></li>
   }
-  <a routerLink="/register" routerLinkActive="active">Register</a>
   @if (auth.isLoggedIn()) {
-    <a routerLink="/accounts" routerLinkActive="active">My accounts</a>
-    <a routerLink="/apply" routerLinkActive="active">Apply</a>
-    <a routerLink="/transact" routerLinkActive="active">Deposit / Withdraw</a>
-    <a routerLink="/transfer" routerLinkActive="active">Transfer</a>
     @if (isStaff()) {
-      <a routerLink="/applications" routerLinkActive="active">Approve / Deny</a>
-      <a routerLink="/customers" routerLinkActive="active">Customers</a>
-    }
-    @if (isAdmin()) {
-      <a routerLink="/cancel" routerLinkActive="active">Cancel account</a>
+      <li><a routerLink="/applications" routerLinkActive="active">Approve / Deny</a></li>
+      <li><a routerLink="/customers" routerLinkActive="active">Customers</a></li>
+      @if (isAdmin()) {
+        <li><a routerLink="/cancel" routerLinkActive="active">Cancel Account</a></li>
+        <li><a routerLink="/transact" routerLinkActive="active">Deposit / Withdraw</a></li>
+        <li><a routerLink="/transfer" routerLinkActive="active">Transfer</a></li>
+      }
+    }@else{
+      <li><a routerLink="/accounts" routerLinkActive="active">My Accounts</a></li>
+      <li><a routerLink="/apply" routerLinkActive="active">Apply</a></li>
+      <li><a routerLink="/transact" routerLinkActive="active">Deposit / Withdraw</a></li>
+      <li><a routerLink="/transfer" routerLinkActive="active">Transfer</a></li>
     }
   }
+    </ul>
   <app-logout-button />
 </nav>
 <main>
