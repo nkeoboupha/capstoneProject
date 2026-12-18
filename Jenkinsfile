@@ -12,7 +12,7 @@ pipeline {
         SSH_CREDENTIAL_ID = 'app-server-ssh-key' // ID of the credential in Jenkins
 
         // Frontend -> backend URL, baked into the React build by Vite
-        VITE_API_URL = "http://${APP_SERVER_IP}:8080/api/v1/students"
+        VITE_API_URL = "http://${APP_SERVER_IP}:8080/api/v1"
     }
 
     tools {
