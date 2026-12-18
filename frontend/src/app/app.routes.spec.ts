@@ -21,20 +21,29 @@ describe('routes', () => {
     return router.url;
   };
 
-  const guarded = ['/accounts', '/apply', '/transact', '/transfer', '/applications', '/customers'];
+  const guarded = ['/accounts', '/apply', '/transact', '/transfer', '/applications', '/customers', '/cancel'];
 
-  it.each(['', '/login', '/nope', ...guarded])('sends a logged-out visit to "%s" to Register', async (url) => {
-    expect(await visit(url)).toBe('/register');
+  it.each(['', '/nope', ...guarded])('sends a logged-out visit to "%s" to Login', async (url) => {
+    expect(await visit(url)).toBe('/login');
   });
 
-  it.each(['/applications', '/customers'])('keeps customers out of %s', async (url) => {
+  it.each(['/login', '/register'])('lets a logged-out visitor open %s', async (url) => {
+    expect(await visit(url)).toBe(url);
+  });
+
+  it.each(['/applications', '/customers', '/cancel'])('keeps customers out of %s', async (url) => {
     expect(await visit(url, 'CUSTOMER')).toBe('/accounts');
+  });
+
+  it('keeps employees out of /cancel', async () => {
+    expect(await visit('/cancel', 'EMPLOYEE')).toBe('/accounts');
   });
 
   it.each<[string, UserType]>([
     ['/applications', 'EMPLOYEE'],
     ['/customers', 'ADMIN'],
     ['/transact', 'CUSTOMER'],
+    ['/cancel', 'ADMIN'],
   ])('lets %s load for %s', async (url, role) => {
     expect(await visit(url, role)).toBe(url);
   });

@@ -1,4 +1,7 @@
 <nav>
+  @if (!auth.isLoggedIn()) {
+    <a routerLink="/login" routerLinkActive="active">Log in</a>
+  }
   <a routerLink="/register" routerLinkActive="active">Register</a>
   @if (auth.isLoggedIn()) {
     <a routerLink="/accounts" routerLinkActive="active">My accounts</a>
@@ -8,6 +11,9 @@
     @if (isStaff()) {
       <a routerLink="/applications" routerLinkActive="active">Approve / Deny</a>
       <a routerLink="/customers" routerLinkActive="active">Customers</a>
+    }
+    @if (isAdmin()) {
+      <a routerLink="/cancel" routerLinkActive="active">Cancel account</a>
     }
   }
   <app-logout-button />
