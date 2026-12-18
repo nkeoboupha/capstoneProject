@@ -47,9 +47,12 @@ export class Login {
     this.error.set('');
 
     this.auth.login(username, password).subscribe({
-      next: () => {
+      next: (user) => {
         this.submitting.set(false);
-        this.router.navigateByUrl('/accounts');
+        if(user.userType === 'CUSTOMER')
+          this.router.navigateByUrl('/accounts');
+        else if(user.userType === 'ADMIN' || user.userType === 'EMPLOYEE')
+          this.router.navigateByUrl('/customers');
       },
       error: (err: HttpErrorResponse) => {
         // 422 carries the backend text
