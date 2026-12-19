@@ -1,8 +1,10 @@
-nav{
-    margin-top: 1%;
+header{
+    background-color: darkslategray;
+    height: 10.1vh;
 }
 nav ul{
-    display: inline;
+    margin: 0;
+    padding-top: 1em;
 }
 nav ul li {
     display: inline;
@@ -21,7 +23,6 @@ main {
     padding: 5%;
     width: 70%;
     margin: auto;
-    margin-top: 1em;
     background-color: darkseagreen;
     position: absolute;
     top: 10%;
@@ -31,5 +32,5 @@ main {
     display: flex;
     flex-direction: column;
     align-items: center;
-    border: 0.1em darkslategray solid;
+    border: 0.1vh darkslategray solid;
 }
