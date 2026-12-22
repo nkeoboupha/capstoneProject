@@ -4,7 +4,8 @@ import { AuthService } from '../../shared/auth.service';
 
 @Component({
   selector: 'app-logout-button',
-  templateUrl: './logout.html'
+  templateUrl: './logout.html',
+  styleUrl: './logout.css'
 })
 export class LogoutButton {
   protected auth = inject(AuthService);
