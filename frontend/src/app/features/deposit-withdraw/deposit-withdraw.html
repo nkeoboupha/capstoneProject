@@ -17,14 +17,14 @@
     @for (a of accounts(); track a.accountId) {
     <option [ngValue]="a.accountId">#{{ a.accountId }} ({{ a.status }})</option>
     }
-  </select>
+  </select><br>
 
   @if (selectedAccount(); as acct) {
   <p>Current balance: {{ acct.balance | currency }}</p>
   }
 
   <label for="amount">Amount</label>
-  <input id="amount" type="number" step="0.01" min="0.01" formControlName="amount" />
+  <input id="amount" type="number" step="0.01" min="0.01" formControlName="amount" /><br>
 
   @if (form.controls.amount.touched && form.controls.amount.errors; as e) {
   @if (e['required']) { <small>Enter an amount.</small> }

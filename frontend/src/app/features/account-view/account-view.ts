@@ -9,6 +9,7 @@ import { AccountApi, errorMessage } from '../../shared/account-api';
   selector: 'app-account-view',
   imports: [CurrencyPipe, RouterLink],
   templateUrl: './account-view.html',
+  styleUrl: './account-view.css',
 })
 export class AccountView implements OnInit {
   private readonly api = inject(AccountApi);
