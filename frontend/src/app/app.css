@@ -1,3 +1,21 @@
+@keyframes linkHoverAnimation{
+    0%{
+        transform: rotate(0deg);
+    }
+    25%{
+        transform: rotate(5deg);
+    }
+    50%{
+        transform: rotate(0deg);
+    }
+    75%{
+        transform: rotate(-5deg);
+    }
+    100%{
+        transform: rotate(0deg);
+    }
+
+}
 header{
     background-color: darkslategray;
     height: 10.1vh;
@@ -20,9 +38,14 @@ nav ul li a{
     text-decoration: none;
     color: yellow;
     font-size: 3vh;
+    display: inline-block;
 }
 nav ul li a:hover{
     color: goldenrod;
+    animation-name: linkHoverAnimation;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
 }
 main {
     padding: 5%;
